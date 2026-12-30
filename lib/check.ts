@@ -36,6 +36,14 @@ export function findQuote(source: string, quote: string): Range | null {
   return found.every((range) => range !== null) ? found[0] : null;
 }
 
+/** The AI sometimes cites an approved point instead of the article. Swap in the passage that point was verified with. */
+export const resolveQuotes = (support: Support[], facts: { claim: string; quote: string }[], source: string): Support[] =>
+  support.map((s) => {
+    if (findQuote(source, s.quote)) return s;
+    const point = facts.find((f) => f.quote && locate(f.claim, s.quote.trim().replace(/[.]$/, '')));
+    return point ? { ...s, quote: point.quote } : s;
+  });
+
 const SCALE: Record<string, number> = {
   k: 1e3, thousand: 1e3, m: 1e6, mn: 1e6, million: 1e6, b: 1e9, bn: 1e9, billion: 1e9, trillion: 1e12,
 };

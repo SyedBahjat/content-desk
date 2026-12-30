@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { findQuote, locate, reviewDraft, unsupportedNumbers } from '../lib/check';
+import { findQuote, locate, resolveQuotes, reviewDraft, unsupportedNumbers } from '../lib/check';
 
 const SOURCE = `VinAudit’s Market Values API returns a statistical estimate — along with the evidence behind it.
 It has sold 20M+ reports and holds 40 billion records. A single report costs $9.99.
@@ -110,4 +110,13 @@ test('a claim about what most people think needs the article to say so, even wit
   const support = [{ phrase: claim, quote: 'Agents will not replace scrapers.' }];
   expect(reviewDraft(claim, support, 'Agents will not replace scrapers.')).toMatchObject({ linked: [], unlinked: [claim] });
   expect(reviewDraft(claim, [{ phrase: claim, quote: claim }], claim)).toMatchObject({ linked: [{ phrase: claim }], unlinked: [] });
+});
+
+test('a citation of an approved point becomes the article passage that proved it, and nothing else changes', () => {
+  const source = 'Collection should stop when the purpose is unclear.';
+  const facts = [{ claim: 'Pause if the purpose is unclear', quote: source }, { claim: 'We won an award', quote: '', isOwn: true }];
+  const cite = (quote: string) => resolveQuotes([{ phrase: 'p', quote }], facts, source)[0].quote;
+  expect(cite('Pause if the purpose is unclear')).toBe(source);
+  expect(cite('We won an award')).toBe('We won an award');
+  expect(cite('Something invented')).toBe('Something invented');
 });

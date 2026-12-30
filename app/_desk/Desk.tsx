@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Brief, Draft } from '@/lib/ai';
-import { locate } from '@/lib/check';
+import { locate, resolveQuotes } from '@/lib/check';
 import { CHANNEL_IDS, type ChannelId } from '@/lib/channels';
 import { BriefPanel } from './BriefPanel';
 import { ChannelCard } from './ChannelCard';
@@ -78,7 +78,7 @@ export function Desk() {
       current: instruction ? existing?.values : undefined,
     };
     void task(channel, () => post<Draft>('/api/draft', body), (result) =>
-      setDrafts((d) => ({ ...d, [channel]: { ...result, previous: existing && { values: existing.values, support: existing.support } } })),
+      setDrafts((d) => ({ ...d, [channel]: { ...result, support: resolveQuotes(result.support, brief.facts, fullText(source)), previous: existing && { values: existing.values, support: existing.support } } })),
     );
   }
 
