@@ -85,7 +85,7 @@ export function StartForm({ isBusy, error, onLink, onText }: Props) {
         )}
         {message && <p className="error" role="alert">{message}</p>}
         <div className="row">
-          <button className="primary" disabled={isBusy}>{isBusy ? 'Reading the page…' : mode === 'link' ? 'Read this article' : 'Use this text'}</button>
+          <button className="primary" disabled={isBusy} aria-busy={isBusy}>{isBusy ? 'Reading the page…' : mode === 'link' ? 'Read this article' : 'Use this text'}</button>
         </div>
       </form>
     </div>

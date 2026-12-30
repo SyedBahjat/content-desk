@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { cleanLink, type DeskBrief } from './types';
+import { Working } from './Working';
 
 const MAX_POINT = 300;
 const MAX_OWN = 10;
@@ -29,7 +30,7 @@ export function BriefPanel(p: Props) {
   return (
     <section aria-labelledby="brief" aria-busy={p.isBusy}>
       <h2 id="brief">What the article says</h2>
-      {p.isBusy && <p className="working" role="status">Finding the points worth sharing. Usually 10 to 20 seconds, longer if a free model is busy.</p>}
+      {p.isBusy && <Working lines={6}>Reading the whole article and finding the points worth sharing. Usually 10 to 20 seconds.</Working>}
       {p.error && <p className="error" role="alert">{p.error} <button className="link" onClick={p.onRetry}>Try again</button></p>}
       {!p.brief && !p.isBusy && !p.error && <button className="primary" onClick={p.onRetry}>Find the key points</button>}
       {p.brief && (

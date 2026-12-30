@@ -1,4 +1,5 @@
 import { VOICES } from '@/lib/voice';
+import { Working } from './Working';
 
 const SAMPLES = [
   { kind: 'Blog post', site: 'SquidProxies', title: 'How AI Agents Will Change Web Scraping Infrastructure', url: 'https://www.squidproxies.com/blog/ai-agents-web-scraping-infrastructure' },
@@ -11,6 +12,7 @@ export function Welcome({ isBusy, onPick }: { isBusy: boolean; onPick: (url: str
     <>
       <section aria-labelledby="samples">
         <h2 id="samples">Try it with a real article</h2>
+        {isBusy && <Working>Opening the article…</Working>}
         <ul className="samples">
           {SAMPLES.map((s) => (
             <li key={s.url}>

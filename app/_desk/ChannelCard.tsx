@@ -4,6 +4,7 @@ import { reviewDraft } from '@/lib/check';
 import { ArticleImage } from './ArticleImage';
 import { CheckPanel } from './CheckPanel';
 import type { DeskDraft } from './types';
+import { Working } from './Working';
 
 /** Opens LinkedIn's own post box with the text filled in. The marketer still presses Post. */
 const LINKEDIN_COMPOSE = 'https://www.linkedin.com/feed/?shareActive=true&text=';
@@ -95,7 +96,7 @@ export function ChannelCard({ id, draft, source, own, link, image, isBusy, error
         {everything && fields.length > 1 && <CopyButton text={everything} label={`all ${name} copy`} />}
       </header>
       {!values && !isBusy && !error && <button className="secondary" onClick={onRetry}>Write the {name}</button>}
-      {isBusy && <p className="working" role="status">{draft ? 'Rewriting' : 'Writing'} and checking the {name}…</p>}
+      {isBusy && <Working lines={draft ? 0 : 4}>{draft ? 'Rewriting this' : 'Writing this'} and checking the facts. Usually 10 to 25 seconds.</Working>}
       {error && <p className="error" role="alert">{error} <button className="link" onClick={() => onRetry()}>Try again</button></p>}
       {values && review && (
         <div className={isBusy ? 'card-body waiting' : 'card-body'} inert={isBusy}>
