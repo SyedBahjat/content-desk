@@ -1,4 +1,4 @@
-export type ChannelId = 'linkedin' | 'x' | 'newsletter' | 'ads';
+export type ChannelId = 'linkedin' | 'newsletter' | 'ads';
 export type Field = { key: string; label: string; max: number; group?: string; multiline?: boolean };
 export type Channel = { name: string; brief: string; fields: Field[] };
 
@@ -10,13 +10,8 @@ const adPair = (letter: 'A' | 'B'): Field[] => [
 export const CHANNELS: Record<ChannelId, Channel> = {
   linkedin: {
     name: 'LinkedIn post',
-    brief: `One organic company-page post, 600 to 1,100 characters. Make one argument, not a summary: choose the 2 or 3 approved points that serve it and leave out the rest. LinkedIn hides everything after about 200 characters, so open with a situation the reader recognises from their own work, or the mistake this article helps them avoid. Then say what to do instead and why. Paragraphs of one or two short sentences with a blank line between them. Near the end, point to the article. Finish with a question a practitioner would actually want to answer, then two or three hashtags on the last line.`,
+    brief: `One organic company-page post, 600 to 1,100 characters. Make one argument, not a summary: choose the approved points that serve it and leave out the rest. LinkedIn hides everything after about 200 characters, so the opening must follow the first rule of the brand voice and make sense alone. Then say what to do instead and why. Paragraphs of one or two short sentences with a blank line between them. For SquidProxies, put the practical part in one list of 3 to 5 short lines, each starting with "✔ ", each a different approved point, and all in the same form, such as all actions to take. No line may repeat the opening. Then give the takeaway on its own line, as one memorable rule that adds something new. For other brands, write it in paragraphs without a list. Near the end, give the link on one line like this: 👉 Read the full guide: [link]. For a product page, use: 👉 See how it works: [link]. If there is no link, leave that line out. Finish with a question a practitioner would actually want to answer, then three to five hashtags on the last line.`,
     fields: [{ key: 'post', label: 'Post', max: 3000, multiline: true }],
-  },
-  x: {
-    name: 'X post',
-    brief: `One post for X. The whole post, link included, must fit in 280 characters, and a link always counts as 23, so keep your own words under 230. Make one sharp point from the approved list, in one to three short sentences. Open with the point itself, not a build-up to it. No hashtags, no thread, and no "read more to find out" teasing.`,
-    fields: [{ key: 'post', label: 'Post', max: 280, multiline: true }],
   },
   newsletter: {
     name: 'Email newsletter',
@@ -42,19 +37,9 @@ export const CHANNELS: Record<ChannelId, Channel> = {
 
 export const CHANNEL_IDS = Object.keys(CHANNELS) as ChannelId[];
 
-const X_LINK = 23; // X shortens every link to this length
-const X_SINGLE = /^[\u0000-\u10FF\u2000-\u200D\u2010-\u201F\u2032-\u2037]$/; // everything else counts as two
-
-function xLength(text: string): number {
-  const words = text.replace(/https?:\/\/\S+/g, 'x'.repeat(X_LINK));
-  return [...new Intl.Segmenter().segment(words)].reduce(
-    (sum, { segment }) => sum + (/\p{Extended_Pictographic}/u.test(segment) ? 2 : [...segment].reduce((n, c) => n + (X_SINGLE.test(c) ? 1 : 2), 0)), 0,
-  );
-}
-
-export const countChars = (text: string, channel?: ChannelId) => (channel === 'x' ? xLength(text) : [...text].length);
+export const countChars = (text: string) => [...text].length;
 
 export const overLimit = (channel: ChannelId, values: Record<string, string>) =>
   CHANNELS[channel].fields
-    .map(({ key, label, max }) => ({ key, label, length: countChars(values[key] ?? '', channel), max }))
+    .map(({ key, label, max }) => ({ key, label, length: countChars(values[key] ?? ''), max }))
     .filter((f) => f.length > f.max);

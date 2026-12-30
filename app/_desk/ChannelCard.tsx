@@ -5,11 +5,8 @@ import { ArticleImage } from './ArticleImage';
 import { CheckPanel } from './CheckPanel';
 import type { DeskDraft } from './types';
 
-/** Opens the site's own post box with the text filled in. The marketer still presses Post. */
-const COMPOSE: Partial<Record<ChannelId, { site: string; url: string }>> = {
-  linkedin: { site: 'LinkedIn', url: 'https://www.linkedin.com/feed/?shareActive=true&text=' },
-  x: { site: 'X', url: 'https://x.com/intent/post?text=' },
-};
+/** Opens LinkedIn's own post box with the text filled in. The marketer still presses Post. */
+const LINKEDIN_COMPOSE = 'https://www.linkedin.com/feed/?shareActive=true&text=';
 
 const SHORTER = { label: 'Shorter', ask: 'Make it about a third shorter. Keep the strongest point and any link.' };
 const QUICK: Record<ChannelId, { label: string; ask: string }[]> = {
@@ -18,7 +15,6 @@ const QUICK: Record<ChannelId, { label: string; ask: string }[]> = {
     { label: 'Longer', ask: 'Make it about a third longer, going past the usual length if needed. Explain the main point more fully using the approved points, without filler.' },
     { label: 'Add more detail', ask: 'Work in one or two more specific details from the approved points that are not in it yet.' },
   ],
-  x: [SHORTER],
   newsletter: [
     SHORTER,
     { label: 'Longer', ask: 'Make the body about a third longer, going past the usual length if needed. Explain the main point more fully using the approved points, without filler.' },
@@ -57,7 +53,6 @@ export function ChannelCard({ id, draft, source, own, link, image, isBusy, error
   const [instruction, setInstruction] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const values = draft?.values;
-  const compose = COMPOSE[id];
   const ownText = own.join('\n'); // a stable value, so the check reruns only when a point changes
   const review = useMemo(
     () => values && reviewDraft(fields.map((f) => values[f.key]).join('\n'), draft.support, source, ownText.split('\n').filter(Boolean)),
@@ -68,7 +63,7 @@ export function ChannelCard({ id, draft, source, own, link, image, isBusy, error
   function renderField(f: Field, i: number) {
     if (!values) return null;
     const text = values[f.key] ?? '';
-    const length = countChars(text, id);
+    const length = countChars(text);
     const isLong = length > f.max;
     const inputId = `${id}-${f.key}`;
     const shared = {
@@ -106,10 +101,10 @@ export function ChannelCard({ id, draft, source, own, link, image, isBusy, error
         <div className={isBusy ? 'card-body waiting' : 'card-body'} inert={isBusy}>
           {image && id !== 'ads' && <ArticleImage key={image} url={image} />}
           <div>{fields.map(renderField)}</div>
-          {compose && (
+          {id === 'linkedin' && (
             <p className="compose">
-              <a className="secondary" href={compose.url + encodeURIComponent(values.post)} target="_blank" rel="noreferrer" onClick={() => void navigator.clipboard?.writeText(values.post).catch(() => {})}>
-                Open in {compose.site}
+              <a className="secondary" href={LINKEDIN_COMPOSE + encodeURIComponent(values.post)} target="_blank" rel="noreferrer" onClick={() => void navigator.clipboard?.writeText(values.post).catch(() => {})}>
+                Open in LinkedIn
               </a>
               <span>The text is copied too, in case the box opens empty.{image && ' Add the image there.'}</span>
             </p>

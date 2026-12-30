@@ -7,7 +7,7 @@ const reading = Newsreader({ subsets: ['latin'], variable: '--font-reading', dis
 
 export const metadata: Metadata = {
   title: 'Content Desk: one article in, channel copy out',
-  description: 'Turn one AutoScale article into posts for LinkedIn and X, a newsletter and ads, with the facts checked against the article.',
+  description: 'Turn one AutoScale article into a LinkedIn post, a newsletter and ads, with the facts checked against the article.',
   robots: { index: false },
 };
 

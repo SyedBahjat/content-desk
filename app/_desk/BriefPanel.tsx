@@ -83,7 +83,7 @@ export function BriefPanel(p: Props) {
             </label>
           </div>
           <button className="primary" disabled={!kept || isBadLink || p.isWriting} onClick={p.onWrite}>
-            {p.isWriting ? 'Writing…' : p.hasDrafts ? 'Rewrite all channels' : 'Write all four channels'}
+            {p.isWriting ? 'Writing…' : p.hasDrafts ? 'Rewrite all channels' : 'Write all three channels'}
           </button>
           {isBadLink && <p className="error" role="alert">That link is not a full web address. Fix it, or leave the box empty.</p>}
           {!kept && <p className="note">Keep at least one point to continue.</p>}

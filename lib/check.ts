@@ -6,7 +6,10 @@ export type Review = { linked: Support[]; yours: Support[]; broken: Support[]; n
 
 const MIN_SENTENCE_WORDS = 4;
 const MAX_UNBACKED_SHARE = 0.4;
-const POINTER = /^(read|more|see|get|explore|learn|full)\b[^.!?]{0,60}https?:\/\/\S+$/i; // "Read the full guide: https://…"
+const POINTER = /^(?:👉\s*)?(read|more|see|get|explore|learn|full)\b[^.!?]{0,60}https?:\/\/\S+$/i; // "Read the full guide: https://…"
+
+// "Most teams assume…" is a claim about people. A quote about the topic does not prove it.
+const CROWD = /\b(most|many) (?:\w+ )?(people|teams|companies|businesses|marketers|developers|users)\b[^.!?]{0,20}\b(think|assume|believe|expect|don['’]t realize)\b/i;
 
 /** Find `needle` word for word, ignoring case, whitespace and typographic quotes or dashes. */
 export function locate(haystack: string, needle: string): Range | null {
@@ -43,7 +46,7 @@ const WORDS: Record<string, number> = {
 const UNIT = '%|per\\s?cent\\b|thousand\\b|million\\b|billion\\b|trillion\\b|times\\b|bn\\b|mn\\b|[kmbx]\\b';
 const NUMBER = new RegExp(`(?<![\\w.])\\$?(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)(?:\\s?(${UNIT}))?`, 'gi');
 const SPELLED = new RegExp(`\\b(${Object.keys(WORDS).join('|')})(?=\\s(?:${UNIT}))`, 'gi');
-const LIST_MARKER = /^\s*\d+[.)]\s/gm;
+const LIST_MARKER = /^\s*\d+(?:[.)]\s|\uFE0F?\u20E3)/gm;
 
 function numbersIn(text: string) {
   const clean = text
@@ -83,7 +86,8 @@ function isCovered(sentence: string, linked: Support[]): boolean {
 
 /** `own` holds points the marketer added: allowed, but never shown as backed by the article. */
 export function reviewDraft(draft: string, support: Support[], source: string, own: string[] = []): Review {
-  const present = support.filter((s) => locate(draft, s.phrase)); // edits can remove a claim
+  const isUnprovenCrowd = (text: string) => { const said = CROWD.exec(text); return said !== null && !locate(source, said[0]); };
+  const present = support.filter((s) => locate(draft, s.phrase) && !isUnprovenCrowd(s.phrase)); // edits can remove a claim
   const linked = present.filter((s) => findQuote(source, s.quote));
   const rest = present.filter((s) => !findQuote(source, s.quote));
   const isYours = (s: Support) => own.some((point) => locate(point, s.quote));
@@ -93,6 +97,6 @@ export function reviewDraft(draft: string, support: Support[], source: string, o
     yours,
     broken: rest.filter((s) => !isYours(s)),
     numbers: unsupportedNumbers(draft, [source, ...own].join('\n')),
-    unlinked: sentences(draft).filter((s) => !s.endsWith('?') && !s.startsWith('#') && !POINTER.test(s) && !isCovered(s, [...linked, ...yours])),
+    unlinked: sentences(draft).filter((s) => !s.endsWith('?') && !s.startsWith('#') && !POINTER.test(s) && (isUnprovenCrowd(s) || !isCovered(s, [...linked, ...yours]))),
   };
 }

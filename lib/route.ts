@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { UserError } from './errors';
 
 const WINDOW_MS = 10 * 60_000;
-const MAX_REQUESTS = 50; // one full run is 6 requests, plus the image
+const MAX_REQUESTS = 50; // one full run is 5 requests, plus the image
 // ponytail: counts live in one server instance, so this slows abuse but cannot
 // stop it. The hard stop is the spending cap on the API key; use Redis for real traffic.
 const hits = new Map<string, number[]>();

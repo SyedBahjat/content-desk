@@ -12,17 +12,19 @@ By Syed. Live tool: https://content-desk-puce.vercel.app
 
 **2. Confirming the source.** I asked the team instead of assuming. Eugene confirmed the SquidProxies blog, so all the sample articles in the tool come from SquidProxies.
 
-**3. The plan.** I have no access to internal systems, so the tool uses public pages only. You paste a link, it scrapes the article and its main image, and FreeAI turns the text into posts for LinkedIn and X, an email newsletter and ads for Google and LinkedIn. You can also write your own text and add an image, or add points the AI missed.
+**3. The plan.** I have no access to internal systems, so the tool uses public pages only. You paste a link, it scrapes the article and its main image, and FreeAI turns the text into a LinkedIn post, an email newsletter and ads for Google and LinkedIn. You can also write your own text and add an image, or add points the AI missed.
 
-**4. Guardrails.** I used Claude Code to build checks that keep the free model on topic. The model may only use facts from the article or points the marketer adds, must copy the sentence behind each claim, and must follow voice rules taken from AutoScale's public pages. Ordinary code then checks those quotes and numbers against the article, and marks the marketer's own points separately.
+**4. The voice.** With AI, I read 25 recent public posts on the AutoScale, SquidProxies and VinAudit LinkedIn pages. They sound different, so the tool has two voices: AutoScale, also used for VinAudit, and SquidProxies.
 
-**5. Testing.** Free models are not always good writers, so I used Claude Code to run the tool on five real articles and compare the results with the source. I also used the live site myself, and found and fixed a layout bug that left a large blank space under the page.
+**5. Guardrails.** I used Claude Code to build checks that keep the free model on topic. The model may only use facts from the article or points the marketer adds, must copy the sentence behind each claim, and must follow the voice rules. Ordinary code then checks those quotes and numbers against the article, and marks the marketer's own points separately.
+
+**6. Testing.** Free models are not always good writers, so I used Claude Code to run the tool on five real articles and compare the results with the source. I also used the live site myself, and found and fixed a layout bug that left a large blank space under the page.
 
 ## Key prompts
 - **Research:** *"does autoscale have blog? or not?"*
 - **Facts, inside the tool:** *"The article is the only source of facts. Every number, name, comparison and product claim must be stated in it."*
 - **Proof, inside the tool:** *"Each needs an exact quote from the article: code will compare it character by character and discard any that were reworded."*
-- **Quality, inside the tool:** *"Make one argument, not a summary: choose the 2 or 3 approved points that serve it and leave out the rest."*
+- **Quality, inside the tool:** *"Make one argument, not a summary: choose the approved points that serve it and leave out the rest."*
 
 ## Where AI helped
 - Checking several websites quickly and confirming what was really there
@@ -36,7 +38,7 @@ By Syed. Live tool: https://content-desk-puce.vercel.app
 - **AI can still make things up.** The tool flags numbers and quotes that are not in the article, and lists sentences it can't match, so a person can check them before publishing.
 
 ## What can be improved
-- **Approve and post with one button.** With access to the LinkedIn, X, email and ads APIs, the marketer could approve a post, or edit it first, and publish it from the tool.
+- **Approve and post with one button.** With access to the LinkedIn, email and ads APIs, the marketer could approve a post, or edit it first, and publish it from the tool.
 - **CRM.** Approved posts could be saved to AutoScale's CRM with their article and campaign, so the team can see which ones bring in leads.
 - **New images.** The tool now uses the article's own image. It could also create one when the article has none.
 - **Full automation.** Once the posts are good enough that marketers rarely change them, a scheduler could find each new article, create the posts and publish them at a set time.

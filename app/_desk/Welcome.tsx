@@ -1,4 +1,4 @@
-import { VOICE } from '@/lib/voice';
+import { VOICES } from '@/lib/voice';
 
 const SAMPLES = [
   { kind: 'Blog post', site: 'SquidProxies', title: 'How AI Agents Will Change Web Scraping Infrastructure', url: 'https://www.squidproxies.com/blog/ai-agents-web-scraping-infrastructure' },
@@ -23,16 +23,21 @@ export function Welcome({ isBusy, onPick }: { isBusy: boolean; onPick: (url: str
         </ul>
       </section>
       <section aria-labelledby="voice">
-        <h2 id="voice">The voice it writes in</h2>
-        <p className="lede">Four rules, each taken from a line AutoScale has already published.</p>
-        <dl className="voice">
-          {VOICE.map((v) => (
-            <div key={v.rule}>
-              <dt>{v.rule}</dt>
-              <dd>“{v.evidence}” <cite>{v.from}</cite></dd>
-            </div>
-          ))}
-        </dl>
+        <h2 id="voice">The voices it writes in</h2>
+        <p className="lede">Each brand sounds different, so each has its own rules, taken from lines it has already published.</p>
+        {VOICES.map((voice) => (
+          <details key={voice.brand} open={voice.brand === 'SquidProxies'}>
+            <summary><h3>{voice.brand}</h3> {voice.summary}</summary>
+            <dl className="voice">
+              {voice.rules.map((v) => (
+                <div key={v.rule}>
+                  <dt>{v.rule}</dt>
+                  <dd>“{v.evidence}” <cite>{v.from}</cite></dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ))}
       </section>
     </>
   );

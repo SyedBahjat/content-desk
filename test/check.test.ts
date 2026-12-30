@@ -71,7 +71,7 @@ describe('reviewer findings', () => {
 });
 
 test('a plain pointer to the article does not need a source, but a claim with a link does', () => {
-  const draft = 'Read the full guide: https://vinaudit.com/blog/x\nWe are the market leader worldwide https://vinaudit.com';
+  const draft = 'Read the full guide: https://vinaudit.com/blog/x\n👉 Read the full guide: https://vinaudit.com/blog/x\nWe are the market leader worldwide https://vinaudit.com';
   expect(reviewDraft(draft, [], 'source').unlinked).toEqual(['We are the market leader worldwide https://vinaudit.com']);
 });
 
@@ -99,4 +99,15 @@ describe('points the marketer added', () => {
     expect(review.broken).toEqual(support);
     expect(review.numbers).toEqual(['20%']);
   });
+});
+
+test('keycap list numbers such as 1️⃣ are list markers, not claims', () => {
+  expect(unsupportedNumbers('1️⃣ Disable WebRTC\n2️⃣ Clear cookies, saving 9 hours', 'No digits here.')).toEqual(['9']);
+});
+
+test('a claim about what most people think needs the article to say so, even with a real quote', () => {
+  const claim = 'Most teams assume agents replace scrapers.';
+  const support = [{ phrase: claim, quote: 'Agents will not replace scrapers.' }];
+  expect(reviewDraft(claim, support, 'Agents will not replace scrapers.')).toMatchObject({ linked: [], unlinked: [claim] });
+  expect(reviewDraft(claim, [{ phrase: claim, quote: claim }], claim)).toMatchObject({ linked: [{ phrase: claim }], unlinked: [] });
 });

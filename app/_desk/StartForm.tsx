@@ -46,7 +46,7 @@ export function StartForm({ isBusy, error, onLink, onText }: Props) {
   const message = (mode === 'write' && problem) || error;
   return (
     <div className="start">
-      <h1>One article in. LinkedIn, X, email and ads out.</h1>
+      <h1>One article in. LinkedIn, email and ads out.</h1>
       <form onSubmit={submit}>
         <div className="modes" role="group" aria-label="How to add your content">
           {MODES.map((m) => (
