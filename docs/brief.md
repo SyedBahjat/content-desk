@@ -8,7 +8,7 @@ By Syed. Live tool: https://content-desk-puce.vercel.app
 A marketer at AutoScale who looks after several brands. They publish long articles, know the channels well, and run out of time before the article is turned into posts.
 
 ## Problem
-A general AI chat can already write a LinkedIn post. The slow part comes after: checking that it didn't invent a number, cutting headlines to fit, and making it sound like the company. If checking takes as long as writing, the tool has saved nothing. So I designed for **time to trust**, not time to first draft.
+AI can already write a LinkedIn post in seconds. The concern is whether the post is correct and sounds like AutoScale. So I kept **a person in the loop**: the marketer reviews each draft instead of writing it, and edits it directly if something is off. The tool makes that review quick by checking numbers and quotes against the article and keeping ads within their limits.
 
 ## Key decisions
 1. **The marketer approves the points first.** The tool lists 5 to 8 points from the article, and the marketer unticks any they don't want or adds their own, which are marked as not from the article. One decision there steers every channel.
