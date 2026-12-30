@@ -30,7 +30,8 @@ The check proves that a quote or number exists in the article. It cannot prove t
 ## What I'd build next
 1. **Approve and post with one button.** Connect LinkedIn, the email tool and the ad accounts, so the marketer can edit if needed, approve, and publish from here.
 2. **Connect the CRM.** Save each approved post to AutoScale's CRM with its article, brand, channel and campaign, so the team can find it, reuse it and see which posts bring in leads.
-3. **New images.** Create one when the article has none, or when a channel needs a different shape.
-4. **Full automation, once it has earned trust.** A scheduler finds each new article, writes the posts and publishes them at a set time. I'd turn this on only when marketers are approving most drafts without changes.
+3. **Build a golden data set.** Save the AI's draft next to the version the marketer approved. The AI learns from those examples, so each new draft needs fewer changes.
+4. **New images.** Create one when the article has none, or when a channel needs a different shape.
+5. **Full automation, once it has earned trust.** A scheduler finds each new article, writes the posts and publishes them at a set time. I'd turn this on only when marketers are approving most drafts without changes.
 
 **How I'd measure it:** minutes from article to approved post, and the share of drafts approved without changes. The second number shows when automation is safe.

@@ -40,6 +40,6 @@ By Syed. Live tool: https://content-desk-puce.vercel.app
 ## What can be improved
 - **Approve and post with one button.** With access to the LinkedIn, email and ads APIs, the marketer could approve a post, or edit it first, and publish it from the tool.
 - **CRM.** Approved posts could be saved to AutoScale's CRM with their article and campaign, so the team can see which ones bring in leads.
+- **Golden data set.** The AI's drafts could be saved next to the versions marketers approved, so the AI learns what the team likes.
 - **New images.** The tool now uses the article's own image. It could also create one when the article has none.
 - **Full automation.** Once the posts are good enough that marketers rarely change them, a scheduler could find each new article, create the posts and publish them at a set time.
-- **More channels.** Others can be added in the same way.
